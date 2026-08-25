@@ -1,0 +1,5558 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAWESIN</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    color:#222;
+}
+
+button,input,textarea,select{
+    font-family:inherit;
+}
+
+button,a{
+    cursor:pointer;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    background:#111;
+    color:white;
+    padding:14px 18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.header-right{
+    display:flex;
+    gap:8px;
+    align-items:center;
+}
+
+.header-btn{
+    border:0;
+    padding:9px 13px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+.wa-header{
+    background:#25D366;
+    color:white;
+    text-decoration:none;
+}
+
+.admin-header{
+    background:white;
+    color:#111;
+}
+
+.cart-header{
+    position:relative;
+    background:#ee4d2d;
+    color:white;
+}
+
+.cart-count{
+    position:absolute;
+    top:-7px;
+    right:-6px;
+    min-width:20px;
+    height:20px;
+    padding:2px 5px;
+    background:#fff;
+    color:#e44d2d;
+    border-radius:20px;
+    font-size:11px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:250px;
+    color:white;
+    padding:25px;
+    position:relative;
+    display:flex;
+    background:#111;
+    background-position:center center;
+    background-size:cover;
+    background-repeat:no-repeat;
+}
+
+.hero-content{
+    width:100%;
+    display:flex;
+    padding:10px;
+}
+
+.hero-left{
+    justify-content:flex-start;
+    align-items:flex-start;
+    text-align:left;
+}
+
+.hero-left-center{
+    justify-content:flex-start;
+    align-items:center;
+    text-align:left;
+}
+
+.hero-left-bottom{
+    justify-content:flex-start;
+    align-items:flex-end;
+    text-align:left;
+}
+
+.hero-center-top{
+    justify-content:center;
+    align-items:flex-start;
+    text-align:center;
+}
+
+.hero-center{
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero-center-bottom{
+    justify-content:center;
+    align-items:flex-end;
+    text-align:center;
+}
+
+.hero-right-top{
+    justify-content:flex-end;
+    align-items:flex-start;
+    text-align:right;
+}
+
+.hero-right{
+    justify-content:flex-end;
+    align-items:center;
+    text-align:right;
+}
+
+.hero-right-bottom{
+    justify-content:flex-end;
+    align-items:flex-end;
+    text-align:right;
+}
+
+.hero-text{
+    max-width:95%;
+}
+
+.hero h1{
+    font-size:40px;
+    margin-bottom:8px;
+}
+
+.hero p{
+    color:#ddd;
+}
+
+/* ================= SEARCH ================= */
+
+.search-box{
+    max-width:1100px;
+    margin:20px auto;
+    padding:0 15px;
+}
+
+.search-title{
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+.search-input{
+    width:100%;
+    padding:14px 17px;
+    border:2px solid #ddd;
+    border-radius:12px;
+    outline:none;
+    background:white;
+    font-size:16px;
+}
+
+.search-input:focus{
+    border-color:#111;
+}
+
+/* ================= PRODUCTS ================= */
+
+.products{
+    max-width:1100px;
+    margin:20px auto;
+    padding:0 15px;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+    gap:14px;
+}
+
+.card{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 2px 10px rgba(0,0,0,.10);
+    cursor:pointer;
+    transition:.2s;
+    position:relative;
+}
+
+.card:hover{
+    transform:translateY(-2px);
+}
+
+.card img.product-main-image{
+    width:100%;
+    height:210px;
+    object-fit:cover;
+    display:block;
+}
+
+.card-content{
+    padding:12px;
+    padding-bottom:55px;
+}
+
+.card h3{
+    font-size:16px;
+    line-height:1.4;
+    margin-bottom:7px;
+}
+
+.price{
+    color:#e44d2d;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.small-rating{
+    margin-top:7px;
+    font-size:13px;
+}
+
+.small-stars{
+    color:#ffb400;
+}
+
+.small-review-count{
+    color:#777;
+}
+
+.product-cart-button{
+    position:absolute;
+    right:10px;
+    bottom:10px;
+    width:42px;
+    height:42px;
+    border:0;
+    border-radius:50%;
+    background:#ee4d2d;
+    color:white;
+    font-size:21px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 3px 8px rgba(0,0,0,.25);
+    z-index:5;
+}
+
+.product-cart-button:hover{
+    background:#d93d20;
+    transform:scale(1.05);
+}
+
+.product-cart-button:disabled{
+    background:#999;
+    cursor:not-allowed;
+}
+
+.stock-mini{
+    margin-top:6px;
+    color:#777;
+    font-size:12px;
+}
+
+.media-mini{
+    position:absolute;
+    left:8px;
+    top:8px;
+    background:rgba(0,0,0,.7);
+    color:white;
+    padding:5px 8px;
+    border-radius:15px;
+    font-size:11px;
+    z-index:3;
+}
+
+.no-result{
+    grid-column:1/-1;
+    text-align:center;
+    padding:30px;
+    background:white;
+    border-radius:12px;
+    color:#777;
+}
+
+/* ================= CART ================= */
+
+.cart-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    z-index:1999;
+}
+
+.cart-overlay.active{
+    display:block;
+}
+
+.cart-sidebar{
+    position:fixed;
+    top:0;
+    right:-430px;
+    width:100%;
+    max-width:430px;
+    height:100vh;
+    background:white;
+    z-index:2000;
+    transition:.3s;
+    display:flex;
+    flex-direction:column;
+    box-shadow:-5px 0 20px rgba(0,0,0,.2);
+}
+
+.cart-sidebar.active{
+    right:0;
+}
+
+.cart-header-title{
+    background:#111;
+    color:white;
+    padding:17px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.cart-header-title h2{
+    font-size:20px;
+}
+
+.close-cart{
+    width:35px;
+    height:35px;
+    border:0;
+    border-radius:50%;
+    background:#333;
+    color:white;
+    font-size:18px;
+}
+
+.cart-items{
+    flex:1;
+    overflow-y:auto;
+    padding:12px;
+}
+
+.empty-cart{
+    text-align:center;
+    padding:50px 20px;
+    color:#888;
+}
+
+.empty-cart-icon{
+    font-size:55px;
+    margin-bottom:12px;
+}
+
+.cart-item{
+    display:flex;
+    gap:10px;
+    padding:12px 0;
+    border-bottom:1px solid #eee;
+}
+
+.cart-item-image{
+    width:75px;
+    height:75px;
+    object-fit:cover;
+    border-radius:9px;
+    background:#eee;
+}
+
+.cart-item-info{
+    flex:1;
+    min-width:0;
+}
+
+.cart-item-name{
+    font-weight:bold;
+    font-size:14px;
+    line-height:1.4;
+    margin-bottom:5px;
+}
+
+.cart-item-price{
+    color:#e44d2d;
+    font-weight:bold;
+    font-size:14px;
+}
+
+.cart-item-controls{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    margin-top:8px;
+}
+
+.quantity-button{
+    width:28px;
+    height:28px;
+    border:1px solid #ddd;
+    background:white;
+    border-radius:6px;
+    font-weight:bold;
+}
+
+.quantity-number{
+    min-width:25px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.remove-cart{
+    margin-left:auto;
+    border:0;
+    background:#e53935;
+    color:white;
+    width:29px;
+    height:29px;
+    border-radius:6px;
+}
+
+.cart-footer{
+    border-top:1px solid #ddd;
+    padding:15px;
+    background:white;
+}
+
+.cart-total-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px;
+}
+
+.cart-total-label{
+    font-weight:bold;
+}
+
+.cart-total{
+    color:#e44d2d;
+    font-size:21px;
+    font-weight:bold;
+}
+
+.checkout-cart{
+    width:100%;
+    padding:13px;
+    border:0;
+    border-radius:9px;
+    background:#25D366;
+    color:white;
+    font-weight:bold;
+    font-size:15px;
+}
+
+.clear-cart{
+    width:100%;
+    padding:10px;
+    margin-top:8px;
+    border:0;
+    border-radius:8px;
+    background:#eee;
+    color:#333;
+    font-weight:bold;
+}
+
+/* ================= DETAIL ================= */
+
+.product-detail-page{
+    display:none;
+    max-width:1100px;
+    margin:20px auto;
+    padding:0 15px;
+}
+
+.product-detail-page.active{
+    display:block;
+}
+
+.back-button{
+    background:#111;
+    color:white;
+    border:0;
+    padding:11px 16px;
+    border-radius:8px;
+    margin-bottom:15px;
+    font-weight:bold;
+}
+
+.detail-card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 3px 15px rgba(0,0,0,.1);
+}
+
+.detail-top{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+}
+
+.detail-media{
+    background:#eee;
+    min-height:500px;
+    padding:15px;
+}
+
+.detail-main-media{
+    width:100%;
+    height:470px;
+    object-fit:contain;
+    background:#111;
+    border-radius:10px;
+    display:block;
+}
+
+.detail-gallery{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    margin-top:10px;
+    padding-bottom:5px;
+}
+
+.gallery-thumb{
+    width:75px;
+    height:65px;
+    flex:0 0 75px;
+    object-fit:cover;
+    border-radius:8px;
+    border:2px solid transparent;
+    cursor:pointer;
+    background:#222;
+}
+
+.gallery-thumb.active{
+    border-color:#ee4d2d;
+}
+
+.gallery-video{
+    position:relative;
+}
+
+.gallery-video span{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:25px;
+    pointer-events:none;
+}
+
+.detail-info{
+    padding:25px;
+}
+
+.detail-name{
+    font-size:27px;
+    margin-bottom:12px;
+}
+
+.detail-price{
+    color:#e44d2d;
+    font-size:27px;
+    font-weight:bold;
+    margin-bottom:12px;
+}
+
+.detail-stock{
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+.detail-sold{
+    color:#e44d2d;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.detail-description{
+    white-space:pre-line;
+    color:#555;
+    line-height:1.7;
+    margin:15px 0;
+}
+
+.detail-buttons{
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+}
+
+.btn{
+    width:100%;
+    padding:13px;
+    border:0;
+    border-radius:9px;
+    text-decoration:none;
+    text-align:center;
+    display:block;
+    font-weight:bold;
+}
+
+.shopee{
+    background:#ee4d2d;
+    color:white;
+}
+
+.whatsapp{
+    background:#25D366;
+    color:white;
+}
+
+.add-detail-cart{
+    background:#111;
+    color:white;
+}
+
+.sold{
+    background:#777;
+    color:white;
+}
+
+/* ================= RATING ================= */
+
+.product-rating-summary{
+    background:#fff8df;
+    border-radius:10px;
+    padding:12px;
+    margin:15px 0;
+}
+
+.average-rating{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.average-stars{
+    color:#ffb400;
+    font-size:22px;
+    letter-spacing:2px;
+}
+
+.review-count{
+    color:#777;
+    font-size:13px;
+}
+
+/* ================= REVIEWS ================= */
+
+.review-section{
+    border-top:1px solid #ddd;
+    padding:20px;
+}
+
+.review-title{
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:14px;
+}
+
+.review-form{
+    background:#f7f7f7;
+    padding:14px;
+    border-radius:12px;
+    margin-bottom:18px;
+}
+
+.review-form input,
+.review-form textarea{
+    width:100%;
+    padding:11px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    margin-bottom:9px;
+    outline:none;
+}
+
+.review-form textarea{
+    min-height:90px;
+    resize:vertical;
+}
+
+.required{
+    color:#e53935;
+    font-weight:bold;
+}
+
+.field-info{
+    font-size:12px;
+    color:#777;
+    margin:-4px 0 10px;
+}
+
+.star-rating{
+    display:flex;
+    flex-direction:row-reverse;
+    justify-content:flex-end;
+    gap:2px;
+    margin-bottom:10px;
+}
+
+.star-rating input{
+    display:none;
+}
+
+.star-rating label{
+    font-size:31px;
+    color:#ccc;
+    cursor:pointer;
+}
+
+.star-rating label:hover,
+.star-rating label:hover ~ label,
+.star-rating input:checked ~ label{
+    color:#ffb400;
+}
+
+.review-file-label{
+    display:block;
+    background:white;
+    border:1px dashed #aaa;
+    border-radius:8px;
+    padding:10px;
+    text-align:center;
+    cursor:pointer;
+    margin-bottom:10px;
+}
+
+.review-file{
+    display:none;
+}
+
+.review-submit{
+    width:100%;
+    padding:12px;
+    border:0;
+    border-radius:8px;
+    background:#111;
+    color:white;
+    font-weight:bold;
+}
+
+.reviews-list{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.review-item{
+    background:#fafafa;
+    border:1px solid #eee;
+    border-radius:10px;
+    padding:12px;
+}
+
+.review-user{
+    font-weight:bold;
+    margin-bottom:4px;
+}
+
+.review-email{
+    color:#777;
+    font-size:12px;
+    margin-bottom:5px;
+}
+
+.review-stars{
+    color:#ffb400;
+    font-size:18px;
+}
+
+.review-comment{
+    color:#444;
+    font-size:14px;
+    line-height:1.5;
+    white-space:pre-line;
+    margin-top:5px;
+}
+
+.review-date{
+    color:#999;
+    font-size:11px;
+    margin-top:7px;
+}
+
+.review-media{
+    margin-top:9px;
+}
+
+.review-media img,
+.review-media video{
+    width:100%;
+    max-height:300px;
+    object-fit:contain;
+    border-radius:8px;
+    background:#111;
+}
+
+.review-actions{
+    margin-top:9px;
+}
+
+.delete-review{
+    border:0;
+    background:#e53935;
+    color:white;
+    padding:7px 10px;
+    border-radius:7px;
+    font-weight:bold;
+}
+
+.no-review{
+    text-align:center;
+    padding:15px;
+    color:#888;
+    background:#f7f7f7;
+    border-radius:8px;
+}
+
+/* ================= ADMIN ================= */
+
+.admin-panel{
+    display:none;
+    max-width:700px;
+    margin:25px auto;
+    padding:20px;
+    background:white;
+    border-radius:15px;
+    box-shadow:0 3px 15px rgba(0,0,0,.1);
+}
+
+.admin-panel.active{
+    display:block;
+}
+
+.admin-panel h2{
+    margin-bottom:20px;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+.form-group label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:6px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    outline:none;
+}
+
+.form-group textarea{
+    min-height:110px;
+    resize:vertical;
+}
+
+.hero-settings{
+    background:#f5f5f5;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:25px;
+}
+
+.add-product,
+.save-edit,
+.save-hero{
+    width:100%;
+    color:white;
+    border:0;
+    padding:13px;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+.add-product{
+    background:#111;
+}
+
+.save-edit{
+    background:#2196F3;
+}
+
+.save-hero{
+    background:#8e44ad;
+}
+
+.cancel-edit,
+.reset-hero,
+.logout{
+    width:100%;
+    margin-top:8px;
+    background:#ddd;
+    color:#222;
+    border:0;
+    padding:12px;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+/* ================= ADMIN MEDIA ================= */
+
+.media-upload-box{
+    background:#f7f7f7;
+    border:1px dashed #bbb;
+    border-radius:10px;
+    padding:15px;
+}
+
+.media-upload-box input[type="file"]{
+    width:100%;
+    padding:10px;
+    background:white;
+    border-radius:8px;
+}
+
+.media-upload-box small{
+    display:block;
+    color:#777;
+    line-height:1.5;
+    margin-top:7px;
+}
+
+.media-preview{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:8px;
+    margin-top:12px;
+}
+
+.media-preview-item{
+    position:relative;
+    background:#222;
+    border-radius:8px;
+    overflow:hidden;
+    aspect-ratio:1;
+}
+
+.media-preview-item img,
+.media-preview-item video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.media-preview-item .media-number{
+    position:absolute;
+    top:5px;
+    left:5px;
+    background:rgba(0,0,0,.7);
+    color:white;
+    border-radius:5px;
+    padding:3px 6px;
+    font-size:11px;
+}
+
+.media-preview-item .media-remove{
+    position:absolute;
+    top:5px;
+    right:5px;
+    width:28px;
+    height:28px;
+    border:0;
+    border-radius:50%;
+    background:#e53935;
+    color:white;
+    font-weight:bold;
+    font-size:18px;
+}
+
+.current-media-title{
+    margin-top:15px;
+    font-weight:bold;
+}
+
+.current-media-list{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    margin-top:8px;
+}
+
+.current-media-item{
+    position:relative;
+    flex:0 0 90px;
+    height:75px;
+    background:#222;
+    border-radius:8px;
+    overflow:hidden;
+}
+
+.current-media-item img,
+.current-media-item video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.current-media-item span{
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    background:rgba(0,0,0,.7);
+    color:white;
+    text-align:center;
+    font-size:10px;
+    padding:3px;
+}
+
+.admin-products{
+    margin-top:30px;
+}
+
+.admin-product{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    padding:12px 0;
+    border-bottom:1px solid #ddd;
+}
+
+.admin-product img{
+    width:65px;
+    height:65px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.admin-product-info{
+    flex:1;
+}
+
+.admin-stock{
+    margin-top:5px;
+    font-size:13px;
+}
+
+.admin-buttons{
+    display:flex;
+    gap:5px;
+    flex-wrap:wrap;
+}
+
+.edit-btn,
+.delete-btn{
+    color:white;
+    border:0;
+    padding:8px 10px;
+    border-radius:7px;
+    font-weight:bold;
+}
+
+.edit-btn{
+    background:#2196F3;
+}
+
+.delete-btn{
+    background:#e53935;
+}
+
+.admin-review-manager{
+    margin-top:30px;
+    border-top:1px solid #ddd;
+    padding-top:20px;
+}
+
+.admin-review-item{
+    padding:12px;
+    border:1px solid #eee;
+    border-radius:9px;
+    margin-bottom:8px;
+}
+
+.admin-delete-review{
+    margin-top:8px;
+    background:#e53935;
+    color:white;
+    border:0;
+    padding:8px 10px;
+    border-radius:7px;
+    font-weight:bold;
+}
+
+/* ================= LOGIN ================= */
+
+.login-box{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    z-index:3000;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.login-box.active{
+    display:flex;
+}
+
+.login-content{
+    background:white;
+    width:100%;
+    max-width:390px;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.login-content input{
+    width:100%;
+    padding:13px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    margin-bottom:10px;
+}
+
+.login-btn{
+    width:100%;
+    padding:13px;
+    background:#111;
+    color:white;
+    border:0;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+.close-login{
+    margin-top:10px;
+    width:100%;
+    padding:10px;
+    border:0;
+    background:#eee;
+    border-radius:8px;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:25px;
+    margin-top:40px;
+    line-height:1.8;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:650px){
+
+    .products{
+        grid-template-columns:repeat(2,1fr);
+        gap:10px;
+    }
+
+    .card img.product-main-image{
+        height:170px;
+    }
+
+    .card h3{
+        font-size:14px;
+    }
+
+    .price{
+        font-size:16px;
+    }
+
+    .detail-top{
+        grid-template-columns:1fr;
+    }
+
+    .detail-media{
+        min-height:auto;
+    }
+
+    .detail-main-media{
+        height:330px;
+    }
+
+    .detail-info{
+        padding:18px;
+    }
+
+    .detail-name{
+        font-size:22px;
+    }
+
+    .detail-price{
+        font-size:23px;
+    }
+
+    .admin-product{
+        align-items:flex-start;
+    }
+
+    .admin-buttons{
+        flex-direction:column;
+    }
+
+    .header-btn{
+        padding:8px 9px;
+        font-size:11px;
+    }
+
+    .logo{
+        font-size:20px;
+    }
+
+    .cart-sidebar{
+        max-width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">LAWESIN</div>
+
+    <div class="header-right">
+
+        <a
+            class="header-btn wa-header"
+            href="https://wa.me/6287855091484"
+            target="_blank">
+            WhatsApp
+        </a>
+
+        <button
+            class="header-btn cart-header"
+            onclick="openCart()">
+            🛒 Keranjang
+            <span id="cartCount" class="cart-count">0</span>
+        </button>
+
+        <button
+            class="header-btn admin-header"
+            onclick="openAdminLogin()">
+            👑 Admin
+        </button>
+
+    </div>
+
+</header>
+
+<section id="hero" class="hero">
+
+    <div id="heroContent" class="hero-content hero-center">
+
+        <div class="hero-text">
+
+            <h1 id="heroTitle">LAWESIN</h1>
+
+            <p id="heroSubtitle">
+                Toko online produk pilihanmu
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= ADMIN ================= -->
+
+<section id="adminPanel" class="admin-panel">
+
+    <h2>👑 Panel Admin LAWESIN</h2>
+
+    <div class="hero-settings">
+
+        <h3>🎨 Pengaturan Hero</h3>
+
+        <br>
+
+        <div class="form-group">
+            <label>Judul</label>
+            <input id="heroTitleInput">
+        </div>
+
+        <div class="form-group">
+            <label>Deskripsi</label>
+            <textarea id="heroSubtitleInput"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Ukuran Judul</label>
+            <input id="heroTitleSize" type="number" min="10" max="100">
+        </div>
+
+        <div class="form-group">
+            <label>Ukuran Deskripsi</label>
+            <input id="heroSubtitleSize" type="number" min="10" max="60">
+        </div>
+
+        <div class="form-group">
+            <label>Warna Judul</label>
+            <input id="heroTitleColor" type="color">
+        </div>
+
+        <div class="form-group">
+            <label>Warna Deskripsi</label>
+            <input id="heroSubtitleColor" type="color">
+        </div>
+
+        <div class="form-group">
+
+            <label>Posisi Teks</label>
+
+            <select id="heroPosition">
+
+                <option value="hero-left">Kiri Atas</option>
+                <option value="hero-left-center">Kiri Tengah</option>
+                <option value="hero-left-bottom">Kiri Bawah</option>
+
+                <option value="hero-center-top">Tengah Atas</option>
+                <option value="hero-center">Tengah</option>
+                <option value="hero-center-bottom">Tengah Bawah</option>
+
+                <option value="hero-right-top">Kanan Atas</option>
+                <option value="hero-right">Kanan Tengah</option>
+                <option value="hero-right-bottom">Kanan Bawah</option>
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Warna Background</label>
+
+            <input
+                id="heroBackgroundColor"
+                type="color">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Foto Background</label>
+
+            <input
+                id="heroBackgroundImage"
+                type="file"
+                accept="image/*">
+
+        </div>
+
+        <button
+            class="save-hero"
+            onclick="saveHeroSettings()">
+            💾 Simpan Hero
+        </button>
+
+        <button
+            class="reset-hero"
+            onclick="resetHeroSettings()">
+            🔄 Reset Hero
+        </button>
+
+    </div>
+
+    <h3>📦 Tambah / Edit Produk</h3>
+
+    <br>
+
+    <div class="form-group">
+        <label>Nama Produk</label>
+        <input id="productName" placeholder="Nama produk">
+    </div>
+
+    <div class="form-group">
+        <label>Harga</label>
+        <input id="productPrice" type="number" placeholder="2500000">
+    </div>
+
+    <div class="form-group">
+        <label>Stok</label>
+        <input id="productStock" type="number" min="0">
+    </div>
+
+    <div class="form-group">
+        <label>🔥 Jumlah Terjual</label>
+        <input id="productSold" type="number" min="0" value="0">
+    </div>
+
+    <div class="form-group">
+        <label>Deskripsi</label>
+        <textarea id="productDescription"></textarea>
+    </div>
+
+    <!-- ================= MEDIA PRODUK ================= -->
+
+    <div class="form-group">
+
+        <label>📷 Foto & 🎥 Video Produk</label>
+
+        <div class="media-upload-box">
+
+            <input
+                id="productMedia"
+                type="file"
+                accept="image/*,video/*"
+                onchange="previewProductMedia()">
+
+            <small>
+                Admin dapat memilih maksimal
+                <b>1 foto DAN 1 video</b> untuk setiap produk.
+                <br>
+                Foto akan menjadi foto utama produk.
+                <br>
+                Maksimal foto 8 MB dan video 30 MB.
+            </small>
+
+            <div
+                id="mediaPreview"
+                class="media-preview">
+            </div>
+
+            <div
+                id="currentMediaArea">
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="form-group">
+
+        <label>Link Shopee</label>
+
+        <input
+            id="productShopee"
+            type="url"
+            placeholder="https://id.shp.ee/...">
+
+    </div>
+
+    <button
+        id="addProductButton"
+        class="add-product"
+        onclick="addProduct()">
+        ➕ Tambahkan Produk
+    </button>
+
+    <button
+        id="saveEditButton"
+        class="save-edit"
+        onclick="saveEdit()"
+        style="display:none">
+        💾 Simpan Perubahan
+    </button>
+
+    <button
+        id="cancelEditButton"
+        class="cancel-edit"
+        onclick="cancelEdit()"
+        style="display:none">
+        ❌ Batal Edit
+    </button>
+
+    <div class="admin-products">
+
+        <h3>📦 Produk Toko</h3>
+
+        <br>
+
+        <input
+            id="adminSearch"
+            class="search-input"
+            type="search"
+            placeholder="🔎 Cari produk..."
+            oninput="searchAdminProducts()">
+
+        <br><br>
+
+        <div id="adminProductList"></div>
+
+    </div>
+
+    <div class="admin-review-manager">
+
+        <h3>🗑️ Kelola Semua Ulasan</h3>
+
+        <br>
+
+        <p style="color:#777;font-size:14px;margin-bottom:12px">
+            Admin dapat menghapus ulasan siapa pun.
+        </p>
+
+        <div id="adminReviewList"></div>
+
+    </div>
+
+    <button
+        class="logout"
+        onclick="logout()">
+        Keluar Admin
+    </button>
+
+</section>
+
+<!-- ================= HOME ================= -->
+
+<div id="homeArea">
+
+    <div class="search-box">
+
+        <div class="search-title">
+            🔎 Cari Produk
+        </div>
+
+        <input
+            id="consumerSearch"
+            class="search-input"
+            type="search"
+            placeholder="Cari nama produk..."
+            oninput="searchConsumerProducts()">
+
+    </div>
+
+    <section
+        id="productList"
+        class="products">
+    </section>
+
+</div>
+
+<!-- ================= DETAIL ================= -->
+
+<section
+    id="detailPage"
+    class="product-detail-page">
+
+    <button
+        class="back-button"
+        onclick="closeProductDetail()">
+        ← Kembali ke Produk
+    </button>
+
+    <div id="detailContent"></div>
+
+</section>
+
+<!-- ================= CART ================= -->
+
+<div
+    id="cartOverlay"
+    class="cart-overlay"
+    onclick="closeCart()">
+</div>
+
+<aside
+    id="cartSidebar"
+    class="cart-sidebar">
+
+    <div class="cart-header-title">
+
+        <h2>🛒 Keranjang Saya</h2>
+
+        <button
+            class="close-cart"
+            onclick="closeCart()">
+            ✕
+        </button>
+
+    </div>
+
+    <div
+        id="cartItems"
+        class="cart-items">
+    </div>
+
+    <div class="cart-footer">
+
+        <div class="cart-total-row">
+
+            <span class="cart-total-label">
+                Total
+            </span>
+
+            <span
+                id="cartTotal"
+                class="cart-total">
+                Rp0
+            </span>
+
+        </div>
+
+        <button
+            class="checkout-cart"
+            onclick="checkoutCart()">
+            💬 Checkout via WhatsApp
+        </button>
+
+        <button
+            class="clear-cart"
+            onclick="clearCart()">
+            🗑️ Kosongkan Keranjang
+        </button>
+
+    </div>
+
+</aside>
+
+<footer>
+
+    <b>LAWESIN</b>
+
+    <br>
+
+    WhatsApp:
+    087855091484
+
+    <br>
+
+    © 2026 LAWESIN
+
+</footer>
+
+<!-- ================= LOGIN ================= -->
+
+<div
+    id="adminLoginBox"
+    class="login-box">
+
+    <div class="login-content">
+
+        <h2>👑 Admin LAWESIN</h2>
+
+        <br>
+
+        <input
+            id="adminEmail"
+            type="email"
+            placeholder="Email admin">
+
+        <input
+            id="adminPassword"
+            type="password"
+            placeholder="Password admin">
+
+        <button
+            class="login-btn"
+            onclick="adminLogin()">
+            Masuk
+        </button>
+
+        <button
+            class="close-login"
+            onclick="closeAdminLogin()">
+            Batal
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+/* =====================================================
+   ADMIN
+===================================================== */
+
+const ADMIN_EMAIL="renggaaaamazeee@gmail.com";
+const ADMIN_PASSWORD="LAWESIN123";
+const WHATSAPP="6287855091484";
+
+let isAdminLoggedIn=false;
+let editingProductId=null;
+
+
+/* =====================================================
+   INDEXED DB
+===================================================== */
+
+const DB_NAME="LAWESIN_MEDIA_DB";
+const DB_VERSION=1;
+const STORE_NAME="productMedia";
+
+let mediaDB=null;
+
+
+function openMediaDB(){
+
+    return new Promise((resolve,reject)=>{
+
+        const request=
+        indexedDB.open(DB_NAME,DB_VERSION);
+
+        request.onupgradeneeded=function(e){
+
+            const db=e.target.result;
+
+            if(!db.objectStoreNames.contains(STORE_NAME)){
+
+                db.createObjectStore(
+                    STORE_NAME,
+                    {keyPath:"id"}
+                );
+
+            }
+
+        };
+
+        request.onsuccess=function(e){
+
+            mediaDB=e.target.result;
+
+            resolve(mediaDB);
+
+        };
+
+        request.onerror=function(){
+
+            reject(request.error);
+
+        };
+
+    });
+
+}
+
+
+function saveMedia(blob,type,name){
+
+    return new Promise((resolve,reject)=>{
+
+        const id=
+        "media_"+Date.now()+"_"+
+        Math.random().toString(36).slice(2);
+
+        const transaction=
+        mediaDB.transaction(
+            STORE_NAME,
+            "readwrite"
+        );
+
+        transaction.objectStore(STORE_NAME).put({
+
+            id:id,
+            blob:blob,
+            type:type,
+            name:name
+
+        });
+
+        transaction.oncomplete=
+        ()=>resolve(id);
+
+        transaction.onerror=
+        ()=>reject(transaction.error);
+
+    });
+
+}
+
+
+function getMedia(id){
+
+    return new Promise((resolve,reject)=>{
+
+        if(!id){
+
+            resolve(null);
+            return;
+
+        }
+
+        const transaction=
+        mediaDB.transaction(
+            STORE_NAME,
+            "readonly"
+        );
+
+        const request=
+        transaction
+        .objectStore(STORE_NAME)
+        .get(id);
+
+        request.onsuccess=
+        ()=>resolve(request.result || null);
+
+        request.onerror=
+        ()=>reject(request.error);
+
+    });
+
+}
+
+
+function deleteMedia(id){
+
+    return new Promise((resolve,reject)=>{
+
+        if(!id){
+
+            resolve();
+            return;
+
+        }
+
+        const transaction=
+        mediaDB.transaction(
+            STORE_NAME,
+            "readwrite"
+        );
+
+        transaction
+        .objectStore(STORE_NAME)
+        .delete(id);
+
+        transaction.oncomplete=
+        ()=>resolve();
+
+        transaction.onerror=
+        ()=>reject(transaction.error);
+
+    });
+
+}
+
+
+/* =====================================================
+   MEDIA URL
+===================================================== */
+
+const mediaURLCache={};
+
+async function mediaURL(id){
+
+    if(!id) return "";
+
+    if(mediaURLCache[id]){
+
+        return mediaURLCache[id];
+
+    }
+
+    const item=
+    await getMedia(id);
+
+    if(!item) return "";
+
+    const url=
+    URL.createObjectURL(item.blob);
+
+    mediaURLCache[id]=url;
+
+    return url;
+
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+const defaultHeroSettings={
+    title:"LAWESIN",
+    subtitle:"Toko online produk pilihanmu",
+    titleSize:40,
+    subtitleSize:20,
+    titleColor:"#ffffff",
+    subtitleColor:"#dddddd",
+    position:"hero-center",
+    backgroundColor:"#111111",
+    backgroundImage:""
+};
+
+let heroSettings=
+JSON.parse(
+    localStorage.getItem("lawesinHeroSettings")
+) || {...defaultHeroSettings};
+
+
+function saveHeroData(){
+
+    localStorage.setItem(
+        "lawesinHeroSettings",
+        JSON.stringify(heroSettings)
+    );
+
+}
+
+
+function displayHero(){
+
+    const hero=
+    document.getElementById("hero");
+
+    const content=
+    document.getElementById("heroContent");
+
+    const title=
+    document.getElementById("heroTitle");
+
+    const subtitle=
+    document.getElementById("heroSubtitle");
+
+
+    title.textContent=
+    heroSettings.title;
+
+    subtitle.textContent=
+    heroSettings.subtitle;
+
+
+    title.style.fontSize=
+    heroSettings.titleSize+"px";
+
+    subtitle.style.fontSize=
+    heroSettings.subtitleSize+"px";
+
+    title.style.color=
+    heroSettings.titleColor;
+
+    subtitle.style.color=
+    heroSettings.subtitleColor;
+
+
+    content.className=
+    "hero-content "+
+    heroSettings.position;
+
+
+    if(heroSettings.backgroundImage){
+
+        hero.style.backgroundImage=
+        `linear-gradient(
+            rgba(0,0,0,.25),
+            rgba(0,0,0,.25)
+        ),url("${heroSettings.backgroundImage}")`;
+
+        hero.style.backgroundPosition="center center";
+        hero.style.backgroundSize="cover";
+        hero.style.backgroundRepeat="no-repeat";
+
+    }else{
+
+        hero.style.backgroundImage=
+        `linear-gradient(
+            135deg,
+            ${heroSettings.backgroundColor},
+            #3a3a3a
+        )`;
+
+    }
+
+}
+
+
+function loadHeroForm(){
+
+    document.getElementById("heroTitleInput").value=
+    heroSettings.title;
+
+    document.getElementById("heroSubtitleInput").value=
+    heroSettings.subtitle;
+
+    document.getElementById("heroTitleSize").value=
+    heroSettings.titleSize;
+
+    document.getElementById("heroSubtitleSize").value=
+    heroSettings.subtitleSize;
+
+    document.getElementById("heroTitleColor").value=
+    heroSettings.titleColor;
+
+    document.getElementById("heroSubtitleColor").value=
+    heroSettings.subtitleColor;
+
+    document.getElementById("heroPosition").value=
+    heroSettings.position;
+
+    document.getElementById("heroBackgroundColor").value=
+    heroSettings.backgroundColor;
+
+}
+
+
+function saveHeroSettings(){
+
+    const file=
+    document.getElementById(
+        "heroBackgroundImage"
+    ).files[0];
+
+
+    heroSettings.title=
+    document.getElementById(
+        "heroTitleInput"
+    ).value.trim() ||
+    "LAWESIN";
+
+
+    heroSettings.subtitle=
+    document.getElementById(
+        "heroSubtitleInput"
+    ).value.trim() ||
+    "Toko online produk pilihanmu";
+
+
+    heroSettings.titleSize=
+    Number(
+        document.getElementById(
+            "heroTitleSize"
+        ).value
+    ) || 40;
+
+
+    heroSettings.subtitleSize=
+    Number(
+        document.getElementById(
+            "heroSubtitleSize"
+        ).value
+    ) || 20;
+
+
+    heroSettings.titleColor=
+    document.getElementById(
+        "heroTitleColor"
+    ).value;
+
+
+    heroSettings.subtitleColor=
+    document.getElementById(
+        "heroSubtitleColor"
+    ).value;
+
+
+    heroSettings.position=
+    document.getElementById(
+        "heroPosition"
+    ).value;
+
+
+    heroSettings.backgroundColor=
+    document.getElementById(
+        "heroBackgroundColor"
+    ).value;
+
+
+    function finish(image){
+
+        if(image){
+
+            heroSettings.backgroundImage=image;
+
+        }
+
+        saveHeroData();
+        displayHero();
+        loadHeroForm();
+
+        document.getElementById(
+            "heroBackgroundImage"
+        ).value="";
+
+        alert("Hero berhasil disimpan!");
+
+    }
+
+
+    if(file){
+
+        const reader=
+        new FileReader();
+
+        reader.onload=
+        e=>finish(e.target.result);
+
+        reader.readAsDataURL(file);
+
+    }else{
+
+        finish(null);
+
+    }
+
+}
+
+
+function resetHeroSettings(){
+
+    if(!confirm("Reset Hero?")) return;
+
+    heroSettings=
+    {...defaultHeroSettings};
+
+    saveHeroData();
+    displayHero();
+    loadHeroForm();
+
+}
+
+
+/* =====================================================
+   PRODUCTS
+===================================================== */
+
+let products=
+JSON.parse(
+    localStorage.getItem("lawesinProducts")
+) || [
+
+    {
+        id:Date.now(),
+        name:"Helm Shoei SR-X7 Original Merah Vintage",
+        price:2185000,
+        stock:5,
+        sold:0,
+
+        description:
+        "Warna: asli merah\n"+
+        "Stiker komplit utuh ori\n"+
+        "All original\n"+
+        "Minus lecet, detail cek di foto dan video\n"+
+        "Size M fit L\n"+
+        "Daleman masih baik\n"+
+        "Full tag\n"+
+        "Selebihnya cek di foto",
+
+        image:"helm.jpg",
+
+        media:[],
+
+        shopee:"https://id.shp.ee/k9UYaRD4"
+
+    }
+
+];
+
+
+function normalizeProducts(){
+
+    products.forEach(product=>{
+
+        if(!Array.isArray(product.media)){
+
+            product.media=[];
+
+        }
+
+    });
+
+}
+
+
+normalizeProducts();
+
+
+function saveProducts(){
+
+    localStorage.setItem(
+        "lawesinProducts",
+        JSON.stringify(products)
+    );
+
+}
+
+
+function rupiah(number){
+
+    return Number(number)
+    .toLocaleString(
+        "id-ID",
+        {
+            style:"currency",
+            currency:"IDR",
+            minimumFractionDigits:0
+        }
+    );
+
+}
+
+
+/* =====================================================
+   CART
+===================================================== */
+
+let cart=
+JSON.parse(
+    localStorage.getItem("lawesinCart")
+) || [];
+
+
+function saveCart(){
+
+    localStorage.setItem(
+        "lawesinCart",
+        JSON.stringify(cart)
+    );
+
+}
+
+
+function getCartTotalItems(){
+
+    return cart.reduce(
+        (total,item)=>
+        total+Number(item.quantity),
+        0
+    );
+
+}
+
+
+function getCartTotalPrice(){
+
+    return cart.reduce(
+        (total,item)=>{
+
+            const product=
+            products.find(
+                p=>p.id===item.productId
+            );
+
+            if(!product) return total;
+
+            return total+
+            Number(product.price)*
+            Number(item.quantity);
+
+        },
+        0
+    );
+
+}
+
+
+function updateCartCount(){
+
+    document.getElementById(
+        "cartCount"
+    ).textContent=
+    getCartTotalItems();
+
+}
+
+
+function addToCart(productId){
+
+    const product=
+    products.find(
+        item=>item.id===productId
+    );
+
+    if(!product) return;
+
+
+    const stock=
+    Number(product.stock);
+
+
+    if(stock<=0){
+
+        alert("❌ Produk sedang habis!");
+
+        return;
+
+    }
+
+
+    const existing=
+    cart.find(
+        item=>item.productId===productId
+    );
+
+
+    if(existing){
+
+        if(
+            Number(existing.quantity)>=stock
+        ){
+
+            alert(
+                "⚠️ Jumlah di keranjang sudah mencapai stok yang tersedia!"
+            );
+
+            return;
+
+        }
+
+        existing.quantity++;
+
+    }else{
+
+        cart.push({
+            productId:productId,
+            quantity:1
+        });
+
+    }
+
+
+    saveCart();
+    updateCartCount();
+    displayCart();
+
+    alert(
+        "🛒 "+product.name+
+        " berhasil masuk keranjang!"
+    );
+
+}
+
+
+function increaseCart(productId){
+
+    const product=
+    products.find(
+        item=>item.id===productId
+    );
+
+    const item=
+    cart.find(
+        item=>item.productId===productId
+    );
+
+    if(!product||!item) return;
+
+
+    if(
+        Number(item.quantity)>=
+        Number(product.stock)
+    ){
+
+        alert(
+            "⚠️ Jumlah sudah mencapai stok!"
+        );
+
+        return;
+
+    }
+
+
+    item.quantity++;
+
+    saveCart();
+    updateCartCount();
+    displayCart();
+
+}
+
+
+function decreaseCart(productId){
+
+    const item=
+    cart.find(
+        item=>item.productId===productId
+    );
+
+    if(!item) return;
+
+
+    if(item.quantity>1){
+
+        item.quantity--;
+
+    }else{
+
+        cart=
+        cart.filter(
+            item=>
+            item.productId!==productId
+        );
+
+    }
+
+
+    saveCart();
+    updateCartCount();
+    displayCart();
+
+}
+
+
+function removeFromCart(productId){
+
+    const product=
+    products.find(
+        item=>item.id===productId
+    );
+
+
+    cart=
+    cart.filter(
+        item=>
+        item.productId!==productId
+    );
+
+
+    saveCart();
+    updateCartCount();
+    displayCart();
+
+
+    if(product){
+
+        alert(
+            "🗑️ "+product.name+
+            " dihapus dari keranjang."
+        );
+
+    }
+
+}
+
+
+function clearCart(){
+
+    if(!cart.length){
+
+        alert("Keranjang sudah kosong.");
+
+        return;
+
+    }
+
+
+    if(
+        !confirm(
+            "Yakin ingin mengosongkan keranjang?"
+        )
+    ) return;
+
+
+    cart=[];
+
+    saveCart();
+    updateCartCount();
+    displayCart();
+
+}
+
+
+function openCart(){
+
+    displayCart();
+
+    document.getElementById(
+        "cartOverlay"
+    ).classList.add("active");
+
+    document.getElementById(
+        "cartSidebar"
+    ).classList.add("active");
+
+}
+
+
+function closeCart(){
+
+    document.getElementById(
+        "cartOverlay"
+    ).classList.remove("active");
+
+    document.getElementById(
+        "cartSidebar"
+    ).classList.remove("active");
+
+}
+
+
+async function displayCart(){
+
+    const box=
+    document.getElementById("cartItems");
+
+    box.innerHTML="";
+
+
+    cart=
+    cart.filter(
+        item=>
+        products.some(
+            product=>
+            product.id===item.productId
+        )
+    );
+
+
+    if(!cart.length){
+
+        box.innerHTML=`
+
+            <div class="empty-cart">
+
+                <div class="empty-cart-icon">
+                    🛒
+                </div>
+
+                <b>Keranjang masih kosong</b>
+
+                <p style="margin-top:7px">
+                    Yuk pilih produk yang kamu suka!
+                </p>
+
+            </div>
+
+        `;
+
+        document.getElementById(
+            "cartTotal"
+        ).textContent=rupiah(0);
+
+        saveCart();
+        updateCartCount();
+
+        return;
+
+    }
+
+
+    for(const item of cart){
+
+        const product=
+        products.find(
+            p=>p.id===item.productId
+        );
+
+        if(!product) continue;
+
+
+        let image=
+        product.image || "";
+
+
+        if(
+            product.media &&
+            product.media.length
+        ){
+
+            image=
+            await mediaURL(
+                product.media[0].id
+            );
+
+        }
+
+
+        box.innerHTML+=`
+
+            <div class="cart-item">
+
+                <img
+                    class="cart-item-image"
+                    src="${image}"
+                    alt="${escapeHTML(product.name)}">
+
+                <div class="cart-item-info">
+
+                    <div class="cart-item-name">
+                        ${escapeHTML(product.name)}
+                    </div>
+
+                    <div class="cart-item-price">
+                        ${rupiah(product.price)}
+                    </div>
+
+                    <div class="cart-item-controls">
+
+                        <button
+                            class="quantity-button"
+                            onclick="decreaseCart(${product.id})">
+                            −
+                        </button>
+
+                        <span class="quantity-number">
+                            ${item.quantity}
+                        </span>
+
+                        <button
+                            class="quantity-button"
+                            onclick="increaseCart(${product.id})">
+                            +
+                        </button>
+
+                        <button
+                            class="remove-cart"
+                            onclick="removeFromCart(${product.id})">
+                            🗑️
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+
+    document.getElementById(
+        "cartTotal"
+    ).textContent=
+    rupiah(getCartTotalPrice());
+
+}
+
+
+function checkoutCart(){
+
+    if(!cart.length){
+
+        alert("🛒 Keranjang masih kosong!");
+
+        return;
+
+    }
+
+
+    let message=
+    "Halo LAWESIN, saya ingin membeli:\n\n";
+
+
+    cart.forEach(
+        (item,index)=>{
+
+            const product=
+            products.find(
+                p=>p.id===item.productId
+            );
+
+            if(!product) return;
+
+
+            const subtotal=
+            Number(product.price)*
+            Number(item.quantity);
+
+
+            message+=
+            (index+1)+". "+
+            product.name+
+            "\n"+
+            "Jumlah: "+
+            item.quantity+
+            "\n"+
+            "Harga: "+
+            rupiah(product.price)+
+            "\n"+
+            "Subtotal: "+
+            rupiah(subtotal)+
+            "\n\n";
+
+        }
+    );
+
+
+    message+=
+    "Total: "+
+    rupiah(getCartTotalPrice());
+
+
+    const url=
+    "https://wa.me/"+
+    WHATSAPP+
+    "?text="+
+    encodeURIComponent(message);
+
+
+    window.open(url,"_blank");
+
+}
+
+
+/* =====================================================
+   REVIEWS
+===================================================== */
+
+let reviews=
+JSON.parse(
+    localStorage.getItem("lawesinReviews")
+) || {};
+
+
+function saveReviews(){
+
+    localStorage.setItem(
+        "lawesinReviews",
+        JSON.stringify(reviews)
+    );
+
+}
+
+
+function escapeHTML(text){
+
+    const div=document.createElement("div");
+
+    div.textContent=text??"";
+
+    return div.innerHTML;
+
+}
+
+
+function stars(number){
+
+    let result="";
+
+    for(let i=1;i<=5;i++){
+
+        result+=
+        i<=number
+        ?"★"
+        :"☆";
+
+    }
+
+    return result;
+
+}
+
+
+function getRating(productId){
+
+    const data=
+    reviews[productId]||[];
+
+
+    if(!data.length){
+
+        return {
+            average:0,
+            count:0
+        };
+
+    }
+
+
+    const total=
+    data.reduce(
+        (sum,item)=>
+        sum+Number(item.rating),
+        0
+    );
+
+
+    return {
+        average:total/data.length,
+        count:data.length
+    };
+
+}
+
+
+function formatDate(date){
+
+    return new Date(date)
+    .toLocaleString(
+        "id-ID",
+        {
+            dateStyle:"medium",
+            timeStyle:"short"
+        }
+    );
+
+}
+
+
+function maskEmail(email){
+
+    if(!email) return "";
+
+    const parts=email.split("@");
+
+    if(parts.length!==2){
+
+        return email;
+
+    }
+
+    const username=parts[0];
+    const domain=parts[1];
+
+
+    if(username.length<=2){
+
+        return username[0]+"***@"+domain;
+
+    }
+
+
+    return username.substring(0,2)+
+    "***@"+
+    domain;
+
+}
+
+
+/* =====================================================
+   REVIEW FORM
+===================================================== */
+
+function reviewForm(productId){
+
+    return `
+
+        <div class="review-form">
+
+            <input
+                type="text"
+                id="reviewName-${productId}"
+                placeholder="Masukkan nama kamu *">
+
+            <div class="field-info">
+                👤 Nama wajib diisi untuk memberikan ulasan.
+            </div>
+
+            <input
+                type="email"
+                id="reviewEmail-${productId}"
+                placeholder="Masukkan Gmail kamu *">
+
+            <div class="field-info">
+                📧 Gmail wajib diisi.
+                Password Gmail tidak diperlukan.
+            </div>
+
+            <div style="
+                font-weight:bold;
+                margin-bottom:5px;
+            ">
+                Berikan Rating:
+                <span class="required">*</span>
+            </div>
+
+            <div class="star-rating">
+
+                ${[5,4,3,2,1].map(n=>`
+
+                    <input
+                        type="radio"
+                        id="star${n}-${productId}"
+                        name="rating-${productId}"
+                        value="${n}">
+
+                    <label for="star${n}-${productId}">
+                        ★
+                    </label>
+
+                `).join("")}
+
+            </div>
+
+            <textarea
+                id="reviewComment-${productId}"
+                placeholder="Tulis ulasan kamu *"></textarea>
+
+            <label
+                class="review-file-label"
+                for="reviewMedia-${productId}">
+                📷🎥 Tambahkan Foto / Video
+            </label>
+
+            <input
+                class="review-file"
+                type="file"
+                id="reviewMedia-${productId}"
+                accept="image/*,video/*">
+
+            <button
+                class="review-submit"
+                onclick="submitReview(${productId})">
+                ⭐ Kirim Ulasan
+            </button>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   SUBMIT REVIEW
+===================================================== */
+
+function submitReview(productId){
+
+    const name=
+    document.getElementById(
+        `reviewName-${productId}`
+    ).value.trim();
+
+
+    const email=
+    document.getElementById(
+        `reviewEmail-${productId}`
+    ).value.trim().toLowerCase();
+
+
+    const comment=
+    document.getElementById(
+        `reviewComment-${productId}`
+    ).value.trim();
+
+
+    const ratingElement=
+    document.querySelector(
+        `input[name="rating-${productId}"]:checked`
+    );
+
+
+    const mediaFile=
+    document.getElementById(
+        `reviewMedia-${productId}`
+    ).files[0];
+
+
+    if(!name){
+
+        alert(
+            "👤 Nama wajib diisi sebelum memberikan ulasan!"
+        );
+
+        return;
+
+    }
+
+
+    if(!email){
+
+        alert(
+            "📧 Gmail wajib diisi sebelum memberikan ulasan!"
+        );
+
+        return;
+
+    }
+
+
+    const gmailPattern=
+    /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+
+
+    if(!gmailPattern.test(email)){
+
+        alert(
+            "❌ Gmail tidak valid!\n\n"+
+            "Contoh: nama@gmail.com"
+        );
+
+        return;
+
+    }
+
+
+    if(!ratingElement){
+
+        alert(
+            "⭐ Pilih rating 1 sampai 5 bintang terlebih dahulu!"
+        );
+
+        return;
+
+    }
+
+
+    if(!comment){
+
+        alert(
+            "💬 Tulis komentar terlebih dahulu!"
+        );
+
+        return;
+
+    }
+
+
+    const rating=
+    Number(ratingElement.value);
+
+
+    function saveReview(mediaData){
+
+        if(!reviews[productId]){
+
+            reviews[productId]=[];
+
+        }
+
+
+        reviews[productId].push({
+
+            id:Date.now(),
+
+            name:name,
+
+            email:email,
+
+            rating:rating,
+
+            comment:comment,
+
+            media:mediaData||"",
+
+            mediaType:
+            mediaFile
+            ?mediaFile.type
+            :"",
+
+            date:new Date().toISOString()
+
+        });
+
+
+        saveReviews();
+
+        alert(
+            "⭐ Ulasan berhasil ditambahkan!"
+        );
+
+        openProductDetail(productId);
+
+    }
+
+
+    if(mediaFile){
+
+        if(
+            mediaFile.size>
+            20*1024*1024
+        ){
+
+            alert(
+                "❌ Ukuran foto/video maksimal 20 MB!"
+            );
+
+            return;
+
+        }
+
+
+        const reader=new FileReader();
+
+        reader.onload=e=>
+        saveReview(e.target.result);
+
+        reader.readAsDataURL(mediaFile);
+
+    }else{
+
+        saveReview("");
+
+    }
+
+}
+
+
+/* =====================================================
+   DISPLAY REVIEWS
+===================================================== */
+
+function displayReviews(productId){
+
+    const data=
+    reviews[productId]||[];
+
+
+    if(!data.length){
+
+        return `
+
+            <div class="no-review">
+                Belum ada ulasan.
+                Jadilah yang pertama memberikan ulasan ⭐
+            </div>
+
+        `;
+
+    }
+
+
+    return `
+
+        <div class="reviews-list">
+
+            ${
+                data.slice().reverse().map(review=>{
+
+                    let mediaHTML="";
+
+
+                    if(review.media){
+
+                        if(
+                            review.mediaType &&
+                            review.mediaType.startsWith("video/")
+                        ){
+
+                            mediaHTML=`
+
+                                <div class="review-media">
+
+                                    <video
+                                        controls
+                                        src="${review.media}">
+                                    </video>
+
+                                </div>
+
+                            `;
+
+                        }else{
+
+                            mediaHTML=`
+
+                                <div class="review-media">
+
+                                    <img
+                                        src="${review.media}"
+                                        alt="Foto ulasan">
+
+                                </div>
+
+                            `;
+
+                        }
+
+                    }
+
+
+                    return `
+
+                        <div class="review-item">
+
+                            <div class="review-user">
+                                👤 ${escapeHTML(review.name)}
+                            </div>
+
+                            <div class="review-email">
+                                📧 ${escapeHTML(maskEmail(review.email))}
+                            </div>
+
+                            <div class="review-stars">
+                                ${stars(Number(review.rating))}
+                            </div>
+
+                            <div class="review-comment">
+                                ${escapeHTML(review.comment)}
+                            </div>
+
+                            ${mediaHTML}
+
+                            <div class="review-date">
+                                ${formatDate(review.date)}
+                            </div>
+
+                            ${
+                                isAdminLoggedIn
+                                ?
+                                `
+                                    <div class="review-actions">
+
+                                        <button
+                                            class="delete-review"
+                                            onclick="deleteReview(
+                                                ${productId},
+                                                ${review.id}
+                                            )">
+                                            🗑️ Admin: Hapus Ulasan
+                                        </button>
+
+                                    </div>
+                                `
+                                :""
+                            }
+
+                        </div>
+
+                    `;
+
+                }).join("")
+            }
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   DELETE REVIEW
+===================================================== */
+
+function deleteReview(productId,reviewId){
+
+    const list=
+    reviews[productId]||[];
+
+
+    const review=
+    list.find(
+        item=>item.id===reviewId
+    );
+
+
+    if(!review) return;
+
+
+    if(!isAdminLoggedIn){
+
+        const ownerEmail=
+        prompt(
+            "Masukkan Gmail yang digunakan saat membuat ulasan:"
+        );
+
+
+        if(
+            !ownerEmail ||
+            ownerEmail.trim().toLowerCase() !==
+            review.email.toLowerCase()
+        ){
+
+            alert(
+                "❌ Gmail tidak cocok. Ulasan tidak dapat dihapus."
+            );
+
+            return;
+
+        }
+
+    }
+
+
+    if(
+        !confirm(
+            "Yakin ingin menghapus ulasan?"
+        )
+    ) return;
+
+
+    reviews[productId]=
+    list.filter(
+        item=>item.id!==reviewId
+    );
+
+
+    saveReviews();
+
+    openProductDetail(productId);
+
+
+    if(isAdminLoggedIn){
+
+        displayAdminReviews();
+
+    }
+
+}
+
+
+/* =====================================================
+   PRODUCT MAIN IMAGE
+===================================================== */
+
+async function getProductMainImage(product){
+
+    if(
+        product.media &&
+        product.media.length
+    ){
+
+        /*
+           Cari foto pertama.
+           Jika media pertama video,
+           cari media image.
+        */
+
+        for(const media of product.media){
+
+            const dbItem=
+            await getMedia(media.id);
+
+            if(
+                dbItem &&
+                dbItem.type &&
+                dbItem.type.startsWith("image/")
+            ){
+
+                return URL.createObjectURL(
+                    dbItem.blob
+                );
+
+            }
+
+        }
+
+    }
+
+    return product.image||"";
+
+}
+
+
+/* =====================================================
+   DISPLAY PRODUCTS
+===================================================== */
+
+async function displayProducts(searchText=""){
+
+    const list=
+    document.getElementById("productList");
+
+    list.innerHTML="";
+
+
+    const keyword=
+    searchText.toLowerCase().trim();
+
+
+    const filtered=
+    products.filter(
+        product=>
+        product.name
+        .toLowerCase()
+        .includes(keyword)
+    );
+
+
+    if(!filtered.length){
+
+        list.innerHTML=`
+
+            <div class="no-result">
+                🔍 Produk tidak ditemukan.
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    for(const product of filtered){
+
+        const rating=
+        getRating(product.id);
+
+        const soldOut=
+        Number(product.stock)<=0;
+
+        const image=
+        await getProductMainImage(product);
+
+        const mediaCount=
+        product.media
+        ?product.media.length
+        :0;
+
+
+        list.innerHTML+=`
+
+            <div
+                class="card"
+                onclick="openProductDetail(${product.id})">
+
+                ${
+                    mediaCount>1
+                    ?
+                    `
+                        <div class="media-mini">
+                            📷🎥 ${mediaCount} media
+                        </div>
+                    `
+                    :""
+                }
+
+                <img
+                    class="product-main-image"
+                    src="${image}"
+                    alt="${escapeHTML(product.name)}">
+
+                <div class="card-content">
+
+                    <h3>
+                        ${escapeHTML(product.name)}
+                    </h3>
+
+                    <div class="price">
+                        ${rupiah(product.price)}
+                    </div>
+
+                    <div class="stock-mini">
+                        📦 Stok:
+                        ${Number(product.stock)}
+                    </div>
+
+                    <div class="small-rating">
+
+                        <span class="small-stars">
+
+                            ${
+                                rating.count
+                                ?
+                                stars(
+                                    Math.round(
+                                        rating.average
+                                    )
+                                )
+                                :"☆☆☆☆☆"
+                            }
+
+                        </span>
+
+                        <span class="small-review-count">
+
+                            ${
+                                rating.count
+                                ?
+                                rating.average.toFixed(1)
+                                :"Belum ada"
+                            }
+
+                            ${
+                                rating.count
+                                ?
+                                " ("+rating.count+")"
+                                :""
+                            }
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <button
+                    class="product-cart-button"
+                    ${soldOut?"disabled":""}
+                    title="${
+                        soldOut
+                        ?"Stok habis"
+                        :"Masukkan ke keranjang"
+                    }"
+                    onclick="
+                        event.stopPropagation();
+                        addToCart(${product.id});
+                    ">
+
+                    ${soldOut?"×":"🛒"}
+
+                </button>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+/* =====================================================
+   DETAIL MEDIA
+===================================================== */
+
+async function renderProductMedia(product){
+
+    const media=[];
+
+
+    if(
+        product.media &&
+        product.media.length
+    ){
+
+        for(const item of product.media){
+
+            const dbItem=
+            await getMedia(item.id);
+
+            if(dbItem){
+
+                media.push({
+
+                    id:item.id,
+
+                    type:dbItem.type,
+
+                    url:
+                    URL.createObjectURL(
+                        dbItem.blob
+                    )
+
+                });
+
+            }
+
+        }
+
+    }
+
+
+    if(!media.length && product.image){
+
+        media.push({
+
+            id:"old-image",
+
+            type:"image/*",
+
+            url:product.image
+
+        });
+
+    }
+
+
+    if(!media.length){
+
+        return `
+
+            <div class="detail-media">
+
+                <div
+                    style="
+                    height:470px;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    color:#777;
+                    background:#ddd;
+                    border-radius:10px;
+                    ">
+                    Tidak ada foto produk
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+
+    /*
+       Foto ditempatkan sebagai media utama
+       jika tersedia.
+    */
+
+    const firstImage=
+    media.find(
+        item=>item.type.startsWith("image/")
+    ) || media[0];
+
+
+    let mainHTML=
+    firstImage.type.startsWith("video/")
+    ?
+    `
+        <video
+            id="detailMainVideo"
+            class="detail-main-media"
+            controls
+            src="${firstImage.url}">
+        </video>
+    `
+    :
+    `
+        <img
+            id="detailMainImage"
+            class="detail-main-media"
+            src="${firstImage.url}"
+            alt="${escapeHTML(product.name)}">
+    `;
+
+
+    let thumbs="";
+
+
+    media.forEach((item)=>{
+
+        const active=
+        item.id===firstImage.id;
+
+
+        if(item.type.startsWith("video/")){
+
+            thumbs+=`
+
+                <div
+                    class="gallery-thumb gallery-video ${
+                        active?"active":""
+                    }"
+                    onclick='changeDetailMedia(
+                        ${JSON.stringify(item.url)},
+                        "video",
+                        this
+                    )'>
+
+                    <video
+                        src="${item.url}"
+                        muted>
+                    </video>
+
+                    <span>▶</span>
+
+                </div>
+
+            `;
+
+        }else{
+
+            thumbs+=`
+
+                <img
+                    class="gallery-thumb ${
+                        active?"active":""
+                    }"
+                    src="${item.url}"
+                    onclick='changeDetailMedia(
+                        ${JSON.stringify(item.url)},
+                        "image",
+                        this
+                    )'
+                    alt="Foto produk">
+
+            `;
+
+        }
+
+    });
+
+
+    return `
+
+        <div class="detail-media">
+
+            <div id="detailMainMediaBox">
+                ${mainHTML}
+            </div>
+
+            ${
+                media.length>1
+                ?
+                `
+                    <div class="detail-gallery">
+                        ${thumbs}
+                    </div>
+                `
+                :""
+            }
+
+        </div>
+
+    `;
+
+}
+
+
+function changeDetailMedia(url,type,element){
+
+    const box=
+    document.getElementById(
+        "detailMainMediaBox"
+    );
+
+
+    if(type==="video"){
+
+        box.innerHTML=`
+
+            <video
+                class="detail-main-media"
+                controls
+                autoplay
+                src="${url}">
+            </video>
+
+        `;
+
+    }else{
+
+        box.innerHTML=`
+
+            <img
+                class="detail-main-media"
+                src="${url}"
+                alt="Foto produk">
+
+        `;
+
+    }
+
+
+    document
+    .querySelectorAll(".gallery-thumb")
+    .forEach(
+        el=>el.classList.remove("active")
+    );
+
+
+    element.classList.add("active");
+
+}
+
+
+/* =====================================================
+   DETAIL PRODUK
+===================================================== */
+
+async function openProductDetail(id){
+
+    const product=
+    products.find(
+        item=>item.id===id
+    );
+
+
+    if(!product) return;
+
+
+    document.getElementById(
+        "homeArea"
+    ).style.display="none";
+
+
+    document.getElementById(
+        "hero"
+    ).style.display="none";
+
+
+    const detail=
+    document.getElementById(
+        "detailPage"
+    );
+
+
+    detail.classList.add("active");
+
+
+    const rating=
+    getRating(product.id);
+
+
+    const soldOut=
+    Number(product.stock)<=0;
+
+
+    const buttons=
+    soldOut
+    ?
+    `
+        <div class="btn sold">
+            ❌ SOLD OUT
+        </div>
+    `
+    :
+    `
+        <button
+            class="btn add-detail-cart"
+            onclick="addToCart(${product.id})">
+            🛒 Masukkan ke Keranjang
+        </button>
+
+        ${
+            product.shopee &&
+            product.shopee!=="#"
+            ?
+            `
+                <a
+                    class="btn shopee"
+                    href="${product.shopee}"
+                    target="_blank">
+                    🛍️ Beli di Shopee
+                </a>
+            `
+            :""
+        }
+
+        <a
+            class="btn whatsapp"
+            href="${createWhatsApp(product)}"
+            target="_blank">
+            💬 Tanya WhatsApp
+        </a>
+    `;
+
+
+    const mediaHTML=
+    await renderProductMedia(product);
+
+
+    detail.querySelector(
+        "#detailContent"
+    ).innerHTML=`
+
+        <div class="detail-card">
+
+            <div class="detail-top">
+
+                ${mediaHTML}
+
+                <div class="detail-info">
+
+                    <div class="detail-name">
+                        ${escapeHTML(product.name)}
+                    </div>
+
+                    <div class="detail-price">
+                        ${rupiah(product.price)}
+                    </div>
+
+                    <div class="detail-stock">
+                        📦 Stok:
+                        ${Number(product.stock)}
+                    </div>
+
+                    <div class="detail-sold">
+                        🔥 Terjual:
+                        ${Number(product.sold||0)}
+                    </div>
+
+                    <div class="product-rating-summary">
+
+                        <div class="average-rating">
+
+                            ${
+                                rating.count
+                                ?
+                                rating.average.toFixed(1)+
+                                " / 5"
+                                :"Belum ada rating"
+                            }
+
+                        </div>
+
+                        <div class="average-stars">
+
+                            ${
+                                rating.count
+                                ?
+                                stars(
+                                    Math.round(
+                                        rating.average
+                                    )
+                                )
+                                :"☆☆☆☆☆"
+                            }
+
+                        </div>
+
+                        <div class="review-count">
+                            ${rating.count} ulasan
+                        </div>
+
+                    </div>
+
+                    <div class="detail-description">
+                        ${escapeHTML(product.description)}
+                    </div>
+
+                    <div class="detail-buttons">
+                        ${buttons}
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="review-section">
+
+                <div class="review-title">
+                    ⭐ Ulasan Produk
+                </div>
+
+                ${reviewForm(product.id)}
+
+                ${displayReviews(product.id)}
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+function closeProductDetail(){
+
+    document.getElementById(
+        "detailPage"
+    ).classList.remove("active");
+
+
+    document.getElementById(
+        "homeArea"
+    ).style.display="block";
+
+
+    document.getElementById(
+        "hero"
+    ).style.display="flex";
+
+
+    displayProducts(
+        document.getElementById(
+            "consumerSearch"
+        ).value
+    );
+
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+function searchConsumerProducts(){
+
+    displayProducts(
+        document.getElementById(
+            "consumerSearch"
+        ).value
+    );
+
+}
+
+
+function searchAdminProducts(){
+
+    displayAdminProducts(
+        document.getElementById(
+            "adminSearch"
+        ).value
+    );
+
+}
+
+
+/* =====================================================
+   WHATSAPP
+===================================================== */
+
+function createWhatsApp(product){
+
+    const message=
+    "Halo LAWESIN, saya tertarik dengan produk:\n\n"+
+    product.name+
+    "\nHarga: "+
+    rupiah(product.price)+
+    "\nStok: "+
+    product.stock;
+
+
+    return(
+        "https://wa.me/"+
+        WHATSAPP+
+        "?text="+
+        encodeURIComponent(message)
+    );
+
+}
+
+
+/* =====================================================
+   ADMIN LOGIN
+===================================================== */
+
+function openAdminLogin(){
+
+    document.getElementById(
+        "adminLoginBox"
+    ).classList.add("active");
+
+}
+
+
+function closeAdminLogin(){
+
+    document.getElementById(
+        "adminLoginBox"
+    ).classList.remove("active");
+
+}
+
+
+function adminLogin(){
+
+    const email=
+    document.getElementById(
+        "adminEmail"
+    ).value.trim();
+
+
+    const password=
+    document.getElementById(
+        "adminPassword"
+    ).value;
+
+
+    if(
+        email===ADMIN_EMAIL &&
+        password===ADMIN_PASSWORD
+    ){
+
+        isAdminLoggedIn=true;
+
+        closeAdminLogin();
+
+        document.getElementById(
+            "adminPanel"
+        ).classList.add("active");
+
+        displayAdminProducts();
+
+        displayAdminReviews();
+
+        loadHeroForm();
+
+        alert(
+            "✅ Berhasil masuk sebagai Admin!"
+        );
+
+    }else{
+
+        alert(
+            "❌ Email atau password Admin salah!"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+function logout(){
+
+    isAdminLoggedIn=false;
+
+    cancelEdit();
+
+    document.getElementById(
+        "adminPanel"
+    ).classList.remove("active");
+
+}
+
+
+/* =====================================================
+   MEDIA UPLOAD
+   MAKSIMAL:
+   1 FOTO + 1 VIDEO
+===================================================== */
+
+let selectedProductFiles=[];
+
+
+function previewProductMedia(){
+
+    const input=
+    document.getElementById(
+        "productMedia"
+    );
+
+
+    const incomingFiles=
+    Array.from(input.files);
+
+
+    /*
+       Tambahkan file baru ke daftar.
+       Tidak menggunakan multiple pada input,
+       tetapi daftar tetap memungkinkan 1 foto + 1 video.
+    */
+
+    for(const file of incomingFiles){
+
+        const isImage=
+        file.type.startsWith("image/");
+
+        const isVideo=
+        file.type.startsWith("video/");
+
+
+        if(!isImage && !isVideo){
+
+            alert(
+                "❌ File "+file.name+
+                " bukan foto atau video."
+            );
+
+            continue;
+
+        }
+
+
+        const alreadyExists=
+        selectedProductFiles.some(
+            oldFile=>
+            oldFile.type.startsWith(
+                isImage ? "image/" : "video/"
+            )
+        );
+
+
+        if(alreadyExists){
+
+            alert(
+                isImage
+                ?
+                "⚠️ Foto produk hanya boleh 1."
+                :
+                "⚠️ Video produk hanya boleh 1."
+            );
+
+            continue;
+
+        }
+
+
+        selectedProductFiles.push(file);
+
+    }
+
+
+    /*
+       Bersihkan input supaya file yang sama
+       masih bisa dipilih kembali.
+    */
+
+    input.value="";
+
+
+    renderSelectedProductMedia();
+
+}
+
+
+function renderSelectedProductMedia(){
+
+    const preview=
+    document.getElementById(
+        "mediaPreview"
+    );
+
+
+    preview.innerHTML="";
+
+
+    selectedProductFiles.forEach(
+        (file,index)=>{
+
+            const item=
+            document.createElement("div");
+
+            item.className=
+            "media-preview-item";
+
+
+            const number=
+            document.createElement("div");
+
+            number.className=
+            "media-number";
+
+            number.textContent=
+            file.type.startsWith("image/")
+            ?"📷 Foto"
+            :"🎥 Video";
+
+
+            const remove=
+            document.createElement("button");
+
+            remove.className=
+            "media-remove";
+
+            remove.textContent="×";
+
+            remove.type="button";
+
+
+            remove.onclick=function(){
+
+                selectedProductFiles=
+                selectedProductFiles.filter(
+                    (_,i)=>i!==index
+                );
+
+                renderSelectedProductMedia();
+
+            };
+
+
+            if(file.type.startsWith("video/")){
+
+                const video=
+                document.createElement("video");
+
+                video.src=
+                URL.createObjectURL(file);
+
+                video.muted=true;
+
+                item.appendChild(video);
+
+            }else{
+
+                const img=
+                document.createElement("img");
+
+                img.src=
+                URL.createObjectURL(file);
+
+                item.appendChild(img);
+
+            }
+
+
+            item.appendChild(number);
+
+            item.appendChild(remove);
+
+            preview.appendChild(item);
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   VALIDASI MEDIA
+===================================================== */
+
+function validateProductFiles(files){
+
+    let imageCount=0;
+    let videoCount=0;
+
+
+    for(const file of files){
+
+        if(file.type.startsWith("image/")){
+
+            imageCount++;
+
+
+            if(
+                imageCount>1
+            ){
+
+                alert(
+                    "❌ Maksimal 1 foto produk."
+                );
+
+                return false;
+
+            }
+
+
+            if(
+                file.size>
+                8*1024*1024
+            ){
+
+                alert(
+                    "❌ Foto "+file.name+
+                    " terlalu besar.\n"+
+                    "Maksimal 8 MB."
+                );
+
+                return false;
+
+            }
+
+        }else if(
+            file.type.startsWith("video/")
+        ){
+
+            videoCount++;
+
+
+            if(
+                videoCount>1
+            ){
+
+                alert(
+                    "❌ Maksimal 1 video produk."
+                );
+
+                return false;
+
+            }
+
+
+            if(
+                file.size>
+                30*1024*1024
+            ){
+
+                alert(
+                    "❌ Video "+file.name+
+                    " terlalu besar.\n"+
+                    "Maksimal 30 MB."
+                );
+
+                return false;
+
+            }
+
+        }else{
+
+            alert(
+                "❌ File "+file.name+
+                " bukan foto atau video."
+            );
+
+            return false;
+
+        }
+
+    }
+
+
+    return true;
+
+}
+
+
+/* =====================================================
+   ADD PRODUCT
+===================================================== */
+
+async function addProduct(){
+
+    if(!isAdminLoggedIn){
+
+        alert(
+            "Hanya Admin yang dapat menambah produk."
+        );
+
+        return;
+
+    }
+
+
+    const name=
+    document.getElementById(
+        "productName"
+    ).value.trim();
+
+
+    const price=
+    document.getElementById(
+        "productPrice"
+    ).value;
+
+
+    const stock=
+    document.getElementById(
+        "productStock"
+    ).value;
+
+
+    const sold=
+    document.getElementById(
+        "productSold"
+    ).value;
+
+
+    const description=
+    document.getElementById(
+        "productDescription"
+    ).value.trim();
+
+
+    const files=
+    selectedProductFiles.slice();
+
+
+    const shopee=
+    document.getElementById(
+        "productShopee"
+    ).value.trim();
+
+
+    if(!name){
+
+        alert("Nama produk belum diisi!");
+
+        return;
+
+    }
+
+
+    if(!price){
+
+        alert("Harga belum diisi!");
+
+        return;
+
+    }
+
+
+    if(
+        stock==="" ||
+        Number(stock)<0
+    ){
+
+        alert("Stok tidak valid!");
+
+        return;
+
+    }
+
+
+    if(
+        sold==="" ||
+        Number(sold)<0
+    ){
+
+        alert(
+            "Jumlah terjual tidak valid!"
+        );
+
+        return;
+
+    }
+
+
+    if(!description){
+
+        alert(
+            "Deskripsi belum diisi!"
+        );
+
+        return;
+
+    }
+
+
+    /*
+       Produk wajib memiliki minimal 1 foto.
+       Video bersifat tambahan.
+    */
+
+    const hasImage=
+    files.some(
+        file=>file.type.startsWith("image/")
+    );
+
+
+    if(!hasImage){
+
+        alert(
+            "📷 Produk wajib memiliki 1 foto!"
+        );
+
+        return;
+
+    }
+
+
+    if(!validateProductFiles(files)){
+
+        return;
+
+    }
+
+
+    const productMedia=[];
+
+
+    try{
+
+        const productId=Date.now();
+
+
+        /*
+           Simpan foto terlebih dahulu,
+           kemudian video jika ada.
+        */
+
+        const imageFile=
+        files.find(
+            file=>file.type.startsWith("image/")
+        );
+
+
+        const videoFile=
+        files.find(
+            file=>file.type.startsWith("video/")
+        );
+
+
+        if(imageFile){
+
+            const mediaId=
+            await saveMedia(
+                imageFile,
+                imageFile.type,
+                imageFile.name
+            );
+
+
+            productMedia.push({
+
+                id:mediaId,
+
+                type:imageFile.type,
+
+                name:imageFile.name
+
+            });
+
+        }
+
+
+        if(videoFile){
+
+            const mediaId=
+            await saveMedia(
+                videoFile,
+                videoFile.type,
+                videoFile.name
+            );
+
+
+            productMedia.push({
+
+                id:mediaId,
+
+                type:videoFile.type,
+
+                name:videoFile.name
+
+            });
+
+        }
+
+
+        products.push({
+
+            id:productId,
+
+            name:name,
+
+            price:Number(price),
+
+            stock:Number(stock),
+
+            sold:Number(sold),
+
+            description:description,
+
+            image:"",
+
+            media:productMedia,
+
+            shopee:shopee||"#"
+
+        });
+
+
+        saveProducts();
+
+        clearForm();
+
+        await displayProducts();
+
+        displayAdminProducts();
+
+        alert(
+            "✅ Produk berhasil ditambahkan!\n\n"+
+            "📷 Foto: "+
+            (imageFile?"1":"0")+
+            "\n🎥 Video: "+
+            (videoFile?"1":"0")
+        );
+
+    }catch(error){
+
+        console.error(error);
+
+        alert(
+            "❌ Gagal menyimpan foto/video produk.\n"+
+            "Coba ulangi atau gunakan file yang lebih kecil."
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   ADMIN PRODUCT LIST
+===================================================== */
+
+async function displayAdminProducts(searchText=""){
+
+    const list=
+    document.getElementById(
+        "adminProductList"
+    );
+
+
+    list.innerHTML="";
+
+
+    const keyword=
+    searchText.toLowerCase().trim();
+
+
+    const filtered=
+    products.filter(
+        product=>
+        product.name
+        .toLowerCase()
+        .includes(keyword)
+    );
+
+
+    for(const product of filtered){
+
+        const rating=
+        getRating(product.id);
+
+
+        const image=
+        await getProductMainImage(product);
+
+
+        const mediaCount=
+        product.media
+        ?product.media.length
+        :0;
+
+
+        const hasVideo=
+        product.media &&
+        product.media.some(
+            media=>media.type &&
+            media.type.startsWith("video/")
+        );
+
+
+        list.innerHTML+=`
+
+            <div class="admin-product">
+
+                <img
+                    src="${image}"
+                    alt="Produk">
+
+                <div class="admin-product-info">
+
+                    <b>
+                        ${escapeHTML(product.name)}
+                    </b>
+
+                    <br>
+
+                    ${rupiah(product.price)}
+
+                    <div class="admin-stock">
+
+                        📦 Stok:
+                        ${product.stock}
+
+                        <br>
+
+                        🔥 Terjual:
+                        ${Number(product.sold||0)}
+
+                        <br>
+
+                        📷 Foto:
+                        ${
+                            product.media &&
+                            product.media.some(
+                                m=>
+                                m.type &&
+                                m.type.startsWith("image/")
+                            )
+                            ?"1"
+                            :"0"
+                        }
+
+                        <br>
+
+                        🎥 Video:
+                        ${hasVideo?"1":"0"}
+
+                        <br>
+
+                        ⭐ Rating:
+                        ${
+                            rating.count
+                            ?
+                            rating.average.toFixed(1)
+                            :"Belum ada"
+                        }
+
+                        (${rating.count} ulasan)
+
+                    </div>
+
+                </div>
+
+                <div class="admin-buttons">
+
+                    <button
+                        class="edit-btn"
+                        onclick="editProduct(${product.id})">
+                        ✏️ Edit
+                    </button>
+
+                    <button
+                        class="delete-btn"
+                        onclick="deleteProduct(${product.id})">
+                        🗑️ Hapus
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+/* =====================================================
+   ADMIN REVIEW MANAGER
+===================================================== */
+
+function displayAdminReviews(){
+
+    const box=
+    document.getElementById(
+        "adminReviewList"
+    );
+
+
+    box.innerHTML="";
+
+    let found=false;
+
+
+    products.forEach(product=>{
+
+        const data=
+        reviews[product.id]||[];
+
+
+        data.forEach(review=>{
+
+            found=true;
+
+
+            box.innerHTML+=`
+
+                <div class="admin-review-item">
+
+                    <b>
+                        ${escapeHTML(product.name)}
+                    </b>
+
+                    <br>
+
+                    👤 ${escapeHTML(review.name)}
+
+                    <br>
+
+                    📧 ${escapeHTML(
+                        maskEmail(review.email)
+                    )}
+
+                    <br>
+
+                    ⭐ ${stars(Number(review.rating))}
+
+                    <br>
+
+                    <span style="color:#555">
+                        ${escapeHTML(review.comment)}
+                    </span>
+
+                    <br>
+
+                    <button
+                        class="admin-delete-review"
+                        onclick="
+                            deleteReview(
+                                ${product.id},
+                                ${review.id}
+                            )
+                        ">
+                        🗑️ Hapus Ulasan
+                    </button>
+
+                </div>
+
+            `;
+
+        });
+
+    });
+
+
+    if(!found){
+
+        box.innerHTML=`
+
+            <div class="no-review">
+                Belum ada ulasan.
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+/* =====================================================
+   SHOW CURRENT MEDIA
+===================================================== */
+
+async function showCurrentMedia(product){
+
+    const area=
+    document.getElementById(
+        "currentMediaArea"
+    );
+
+
+    area.innerHTML="";
+
+
+    if(
+        !product.media ||
+        !product.media.length
+    ){
+
+        return;
+
+    }
+
+
+    area.innerHTML=`
+
+        <div class="current-media-title">
+            📂 Media Produk Saat Ini
+        </div>
+
+        <div
+            id="currentMediaList"
+            class="current-media-list">
+        </div>
+
+    `;
+
+
+    const list=
+    document.getElementById(
+        "currentMediaList"
+    );
+
+
+    for(const [index,item] of
+        product.media.entries()){
+
+        const dbItem=
+        await getMedia(item.id);
+
+        if(!dbItem) continue;
+
+
+        const url=
+        await mediaURL(item.id);
+
+
+        const div=
+        document.createElement("div");
+
+        div.className=
+        "current-media-item";
+
+
+        if(dbItem.type.startsWith("video/")){
+
+            div.innerHTML=`
+
+                <video
+                    src="${url}"
+                    muted>
+                </video>
+
+                <span>
+                    🎥 Video
+                </span>
+
+            `;
+
+        }else{
+
+            div.innerHTML=`
+
+                <img
+                    src="${url}"
+                    alt="Media">
+
+                <span>
+                    📷 Foto
+                </span>
+
+            `;
+
+        }
+
+
+        list.appendChild(div);
+
+    }
+
+}
+
+
+/* =====================================================
+   EDIT PRODUCT
+===================================================== */
+
+async function editProduct(id){
+
+    if(!isAdminLoggedIn){
+
+        alert("Hanya Admin.");
+
+        return;
+
+    }
+
+
+    const product=
+    products.find(
+        item=>item.id===id
+    );
+
+
+    if(!product) return;
+
+
+    editingProductId=id;
+
+
+    document.getElementById(
+        "productName"
+    ).value=product.name;
+
+
+    document.getElementById(
+        "productPrice"
+    ).value=product.price;
+
+
+    document.getElementById(
+        "productStock"
+    ).value=product.stock;
+
+
+    document.getElementById(
+        "productSold"
+    ).value=product.sold||0;
+
+
+    document.getElementById(
+        "productDescription"
+    ).value=product.description;
+
+
+    document.getElementById(
+        "productShopee"
+    ).value=product.shopee||"";
+
+
+    selectedProductFiles=[];
+
+
+    document.getElementById(
+        "productMedia"
+    ).value="";
+
+
+    document.getElementById(
+        "mediaPreview"
+    ).innerHTML="";
+
+
+    await showCurrentMedia(product);
+
+
+    document.getElementById(
+        "addProductButton"
+    ).style.display="none";
+
+
+    document.getElementById(
+        "saveEditButton"
+    ).style.display="block";
+
+
+    document.getElementById(
+        "cancelEditButton"
+    ).style.display="block";
+
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =====================================================
+   SAVE EDIT
+===================================================== */
+
+async function saveEdit(){
+
+    if(!isAdminLoggedIn){
+
+        alert("Hanya Admin.");
+
+        return;
+
+    }
+
+
+    if(editingProductId===null) return;
+
+
+    const product=
+    products.find(
+        item=>
+        item.id===editingProductId
+    );
+
+
+    if(!product) return;
+
+
+    const name=
+    document.getElementById(
+        "productName"
+    ).value.trim();
+
+
+    const price=
+    document.getElementById(
+        "productPrice"
+    ).value;
+
+
+    const stock=
+    document.getElementById(
+        "productStock"
+    ).value;
+
+
+    const sold=
+    document.getElementById(
+        "productSold"
+    ).value;
+
+
+    const description=
+    document.getElementById(
+        "productDescription"
+    ).value.trim();
+
+
+    const shopee=
+    document.getElementById(
+        "productShopee"
+    ).value.trim();
+
+
+    const files=
+    selectedProductFiles.slice();
+
+
+    if(
+        !name ||
+        !price ||
+        stock==="" ||
+        sold==="" ||
+        !description
+    ){
+
+        alert(
+            "Data belum lengkap!"
+        );
+
+        return;
+
+    }
+
+
+    /*
+       Jika memilih media baru:
+       wajib ada foto.
+    */
+
+    if(files.length){
+
+        const hasImage=
+        files.some(
+            file=>file.type.startsWith("image/")
+        );
+
+
+        if(!hasImage){
+
+            alert(
+                "📷 Media produk wajib memiliki 1 foto."
+            );
+
+            return;
+
+        }
+
+
+        if(!validateProductFiles(files)){
+
+            return;
+
+        }
+
+    }
+
+
+    try{
+
+        /*
+           Hanya mengganti media jika
+           admin memilih media baru.
+        */
+
+        if(files.length){
+
+            const oldMedia=
+            Array.isArray(product.media)
+            ?product.media
+            :[];
+
+
+            const newMedia=[];
+
+
+            const imageFile=
+            files.find(
+                file=>file.type.startsWith("image/")
+            );
+
+
+            const videoFile=
+            files.find(
+                file=>file.type.startsWith("video/")
+            );
+
+
+            if(imageFile){
+
+                const mediaId=
+                await saveMedia(
+                    imageFile,
+                    imageFile.type,
+                    imageFile.name
+                );
+
+
+                newMedia.push({
+
+                    id:mediaId,
+
+                    type:imageFile.type,
+
+                    name:imageFile.name
+
+                });
+
+            }
+
+
+            if(videoFile){
+
+                const mediaId=
+                await saveMedia(
+                    videoFile,
+                    videoFile.type,
+                    videoFile.name
+                );
+
+
+                newMedia.push({
+
+                    id:mediaId,
+
+                    type:videoFile.type,
+
+                    name:videoFile.name
+
+                });
+
+            }
+
+
+            /*
+               Hapus media lama setelah
+               media baru berhasil disimpan.
+            */
+
+            for(const old of oldMedia){
+
+                await deleteMedia(old.id);
+
+            }
+
+
+            product.media=newMedia;
+
+            product.image="";
+
+        }
+
+
+        product.name=name;
+
+        product.price=Number(price);
+
+        product.stock=Number(stock);
+
+        product.sold=Number(sold);
+
+        product.description=description;
+
+        product.shopee=shopee||"#";
+
+
+        saveProducts();
+
+        cancelEdit();
+
+        await displayProducts();
+
+        await displayAdminProducts();
+
+        displayAdminReviews();
+
+        await displayCart();
+
+
+        alert(
+            "✅ Produk berhasil diperbarui!"
+        );
+
+    }catch(error){
+
+        console.error(error);
+
+        alert(
+            "❌ Gagal memperbarui media produk."
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   CANCEL EDIT
+===================================================== */
+
+function cancelEdit(){
+
+    editingProductId=null;
+
+    clearForm();
+
+
+    document.getElementById(
+        "addProductButton"
+    ).style.display="block";
+
+
+    document.getElementById(
+        "saveEditButton"
+    ).style.display="none";
+
+
+    document.getElementById(
+        "cancelEditButton"
+    ).style.display="none";
+
+}
+
+
+/* =====================================================
+   CLEAR FORM
+===================================================== */
+
+function clearForm(){
+
+    document.getElementById(
+        "productName"
+    ).value="";
+
+
+    document.getElementById(
+        "productPrice"
+    ).value="";
+
+
+    document.getElementById(
+        "productStock"
+    ).value="";
+
+
+    document.getElementById(
+        "productSold"
+    ).value="0";
+
+
+    document.getElementById(
+        "productDescription"
+    ).value="";
+
+
+    document.getElementById(
+        "productMedia"
+    ).value="";
+
+
+    document.getElementById(
+        "productShopee"
+    ).value="";
+
+
+    document.getElementById(
+        "mediaPreview"
+    ).innerHTML="";
+
+
+    document.getElementById(
+        "currentMediaArea"
+    ).innerHTML="";
+
+
+    selectedProductFiles=[];
+
+}
+
+
+/* =====================================================
+   DELETE PRODUCT
+===================================================== */
+
+async function deleteProduct(id){
+
+    if(!isAdminLoggedIn){
+
+        alert("Hanya Admin.");
+
+        return;
+
+    }
+
+
+    const product=
+    products.find(
+        item=>item.id===id
+    );
+
+
+    if(!product) return;
+
+
+    if(
+        !confirm(
+            "Yakin ingin menghapus produk dan semua ulasannya?"
+        )
+    ) return;
+
+
+    if(
+        product.media &&
+        product.media.length
+    ){
+
+        for(const item of product.media){
+
+            await deleteMedia(item.id);
+
+        }
+
+    }
+
+
+    products=
+    products.filter(
+        product=>
+        product.id!==id
+    );
+
+
+    delete reviews[id];
+
+
+    cart=
+    cart.filter(
+        item=>
+        item.productId!==id
+    );
+
+
+    saveProducts();
+
+    saveReviews();
+
+    saveCart();
+
+    await displayProducts();
+
+    await displayAdminProducts();
+
+    displayAdminReviews();
+
+    await displayCart();
+
+    updateCartCount();
+
+
+    alert(
+        "Produk, media, dan ulasannya berhasil dihapus."
+    );
+
+}
+
+
+/* =====================================================
+   INIT
+===================================================== */
+
+async function init(){
+
+    try{
+
+        await openMediaDB();
+
+    }catch(error){
+
+        console.error(error);
+
+        alert(
+            "⚠️ Browser tidak mendukung penyimpanan media."
+        );
+
+    }
+
+
+    displayHero();
+
+    await displayProducts();
+
+    await displayCart();
+
+    updateCartCount();
+
+}
+
+
+init();
+
+</script>
+
+</body>
+</html>
